@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Queno - À Propos</title>
+
+<link href="https://fonts.cdnfonts.com/css/hk-grotesk" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'HK Grotesk',sans-serif;
+}
+
+:root{
+--blue:#a1ddfb;
+}
+
+html{
+scroll-behavior:smooth;
+}
+
+body{
+background:url('quenofond.png') center/cover fixed;
+color:white;
+overflow-x:hidden;
+min-height: 100vh;
+display: flex;
+flex-direction: column;
+justify-content: center;
+}
+
+/* NAVBAR ULTRA FINE */
+nav{
+position:fixed;
+top:18px;
+left:50%;
+transform:translateX(-50%);
+width:92%;
+max-width:1100px;
+
+display:flex;
+justify-content:space-between;
+align-items:center;
+
+padding:12px 25px;
+
+background:rgba(255, 255, 255, 0);
+backdrop-filter:blur(18px);
+
+border:1px solid rgba(161, 221, 251, 0.132);
+border-radius:18px;
+
+box-shadow:0 10px 30px rgba(0,0,0,0.15);
+z-index:999;
+}
+
+.logo{
+display:flex;
+align-items:center;
+gap:10px;
+font-weight:700;
+font-size:22px;
+letter-spacing:1px;
+}
+
+.logo img{
+height:38px;
+}
+
+.logo span{
+color:var(--blue);
+}
+
+.menu a{
+text-decoration:none;
+color:white;
+font-size:13px;
+letter-spacing:2px;
+text-transform:uppercase;
+position:relative;
+opacity:.9;
+transition:.3s;
+}
+
+.menu a:hover{
+color:var(--blue);
+}
+
+/* SECTION A PROPOS */
+.about-section {
+padding: 140px 8% 60px 8%;
+width: 100%;
+max-width: 1000px;
+margin: 0 auto;
+}
+
+.title{
+font-size:48px;
+text-align:center;
+margin-bottom:15px;
+}
+
+.title span{
+color:var(--blue);
+}
+
+.subtitle {
+text-align: center;
+opacity: 0.7;
+font-size: 18px;
+margin-bottom: 50px;
+}
+
+/* BLOC PRINCIPAL HISTOIRE / VISION */
+.about-box {
+background:rgba(255, 255, 255, 0);
+border:1px solid rgb(255, 255, 255);
+border-radius:24px;
+padding:45px;
+backdrop-filter:blur(20px);
+box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+margin-bottom: 40px;
+}
+
+.about-box h2 {
+font-size: 26px;
+color: var(--blue);
+margin-bottom: 20px;
+letter-spacing: 1px;
+}
+
+.about-box p {
+font-size: 16px;
+line-height: 1.7;
+opacity: 0.85;
+margin-bottom: 20px;
+}
+
+.about-box p:last-child {
+margin-bottom: 0;
+}
+
+/* GRILLE DES VALEURS */
+.values-grid {
+display: grid;
+grid-template-columns: repeat(3, 1fr);
+gap: 25px;
+margin-bottom: 50px;
+}
+
+.value-card {
+background: rgba(255, 255, 255, 0.03);
+border: 1px solid rgba(255, 255, 255, 0.25);
+border-radius: 20px;
+padding: 30px 25px;
+text-align: center;
+backdrop-filter: blur(14px);
+transition: transform 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.value-card:hover {
+transform: translateY(-5px);
+background: rgba(255, 255, 255, 0.05);
+}
+
+.value-card i {
+font-size: 32px;
+color: var(--blue);
+margin-bottom: 15px;
+}
+
+.value-card h3 {
+font-size: 18px;
+text-transform: uppercase;
+letter-spacing: 1px;
+margin-bottom: 10px;
+}
+
+.value-card p {
+font-size: 14px;
+opacity: 0.7;
+line-height: 1.5;
+}
+
+/* NOUVELLE SECTION : POURQUOI NOUS CHOISIR */
+.why-choose-us {
+margin-bottom: 50px;
+}
+
+.why-choose-us h2 {
+font-size: 32px;
+text-align: center;
+margin-bottom: 35px;
+letter-spacing: 1px;
+}
+
+.why-choose-us h2 span {
+color: var(--blue);
+}
+
+.reasons-list {
+display: flex;
+flex-direction: column;
+gap: 20px;
+}
+
+.reason-item {
+background: rgba(255, 255, 255, 0.01);
+border: 1px solid rgba(255, 255, 255, 0.1);
+border-radius: 20px;
+padding: 30px;
+display: flex;
+gap: 25px;
+align-items: center;
+backdrop-filter: blur(14px);
+transition: border-color 0.3s ease;
+}
+
+.reason-item:hover {
+border-color: rgba(161, 221, 251, 0.4);
+}
+
+.reason-icon {
+background: rgba(161, 221, 251, 0.1);
+color: var(--blue);
+width: 60px;
+height: 60px;
+border-radius: 15px;
+display: flex;
+align-items: center;
+justify-content: center;
+font-size: 24px;
+flex-shrink: 0;
+}
+
+.reason-content h4 {
+font-size: 18px;
+margin-bottom: 8px;
+letter-spacing: 0.5px;
+}
+
+.reason-content p {
+font-size: 15px;
+opacity: 0.75;
+line-height: 1.6;
+}
+
+/* BLOC D'ACTION FINAL */
+.cta-box {
+border: 1px solid var(--blue);
+background: rgba(161, 221, 251, 0.03);
+border-radius: 24px;
+padding: 40px;
+text-align: center;
+backdrop-filter: blur(14px);
+}
+
+.cta-box h3 {
+font-size: 24px;
+margin-bottom: 15px;
+}
+
+.cta-box p {
+opacity: 0.8;
+margin-bottom: 25px;
+font-size: 16px;
+}
+
+/* BOUTON ULTRA FLUIDE */
+.cta-btn {
+display: inline-block;
+padding: 15px 35px;
+border-radius: 12px;
+font-weight: 700;
+text-decoration: none;
+border: 1px solid var(--blue);
+background: transparent;
+color: var(--blue);
+font-size: 14px;
+letter-spacing: 1px;
+text-transform: uppercase;
+transition: transform 0.3s cubic-bezier(0.25, 1, 0.5, 1), 
+            background-color 0.3s ease, 
+            color 0.3s ease, 
+            box-shadow 0.3s ease;
+}
+
+.cta-btn:hover {
+background: var(--blue);
+color: black;
+transform: translateY(-3px);
+box-shadow: 0 5px 25px rgba(161, 221, 251, 0.4);
+}
+
+/* RESPONSIVE */
+@media(max-width:850px){
+.values-grid {
+grid-template-columns: 1fr;
+gap: 20px;
+}
+.about-box {
+padding: 30px 20px;
+}
+.title {
+font-size: 36px;
+}
+.reason-item {
+flex-direction: column;
+text-align: center;
+padding: 25px 20px;
+gap: 15px;
+}
+.why-choose-us h2 {
+font-size: 26px;
+}
+}
+
+</style>
+</head>
+
+<body>
+
+<nav>
+<div class="logo">
+<img src="4.png" alt="Queno logo">
+</div>
+<div class="menu">
+<a href="index.html"><i class="fa-solid fa-arrow-left"></i> Retour</a>
+</div>
+</nav>
+
+<section class="about-section">
+
+<h1 class="title">Découvrez <span>Queno</span></h1>
+<p class="subtitle">L'agence digitale nouvelle génération, entre performance technique et innovation.</p>
+
+<div class="about-box">
+<h2>Notre Mission</h2>
+<p>Chez Queno, nous croyons que la technologie ne doit pas être un frein, mais un accélérateur de croissance puissant. Nous accompagnons les professionnels, commerçants et entreprises dans leur transformation numérique à travers trois piliers essentiels : la création web de haute performance, l'intégration intelligente de l'IA et la sécurisation maximale des infrastructures informatiques.</p>
+<p>Chaque ligne de code que nous écrivons et chaque stratégie que nous déployons sont pensées pour être durables, évolutives et parfaitement alignées avec vos ambitions métiers.</p>
+</div>
+
+<div class="values-grid">
+    
+    <div class="value-card">
+        <i class="fa-solid fa-lightbulb"></i>
+        <h3>Innovation</h3>
+        <p>Nous intégrons les dernières avancées technologiques et l'IA pour vous offrir une longueur d'avance sur vos concurrents.</p>
+    </div>
+
+    <div class="value-card">
+        <i class="fa-solid fa-eye"></i>
+        <h3>Transparence</h3>
+        <p>Pas de jargon technique complexe. Nos offres, nos tarifs et nos processus sont clairs, honnêtes et sans surprise.</p>
+    </div>
+
+    <div class="value-card">
+        <i class="fa-solid fa-shield-halved"></i>
+        <h3>Sécurité</h3>
+        <p>La protection de vos données et de vos systèmes est ancrée nativement dans l'intégralité de nos développements.</p>
+    </div>
+
+</div>
+
+<div class="why-choose-us">
+    <h2>Pourquoi choisir <span>Queno</span> plutôt qu'une autre agence ?</h2>
+    
+    <div class="reasons-list">
+        
+        <div class="reason-item">
+            <div class="reason-icon">
+                <i class="fa-solid fa-puzzle-piece"></i>
+            </div>
+            <div class="reason-content">
+                <h4>Du sur-mesure absolu, pas de "déjà-vu"</h4>
+                <p>Là où beaucoup d'agences recyclent de simples modèles ou des thèmes WordPress génériques et lourds, nous concevons des architectures uniques, fluides et optimisées pour votre activité. Votre site ne ressemblera à aucun autre et chargera instantanément.</p>
+            </div>
+        </div>
+
+        <div class="reason-item">
+            <div class="reason-icon">
+                <i class="fa-solid fa-user-check"></i>
+            </div>
+            <div class="reason-content">
+                <h4>Un interlocuteur unique et réactif</h4>
+                <p>Oubliez l'inertie des grands groupes où votre projet passe de main en main sans réelle cohérence. Chez Queno, vous bénéficiez d'un suivi ultra-personnalisé. Nous sommes des partenaires directs, agiles et disponibles pour faire évoluer vos outils au rythme de vos besoins.</p>
+            </div>
+        </div>
+
+        <div class="reason-item">
+            <div class="reason-icon">
+                <i class="fa-solid fa-chart-line"></i>
+            </div>
+            <div class="reason-content">
+                <h4>Une culture du résultat et du ROI</h4>
+                <p>Nous ne faisons pas de la technique pour faire de la technique. Qu'il s'agisse d'intégrer une IA pour automatiser vos tâches ou de sécuriser votre infrastructure, chaque action est pensée pour générer un retour sur investissement mesurable : gain de temps, acquisition de clients ou réduction des risques.</p>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<div class="cta-box">
+    <h3>Un projet en tête ?</h3>
+    <p>Discutons ensemble de vos besoins pour concevoir la solution digitale idéale pour votre activité.</p>
+    <a href="form.html" class="cta-btn">Lancer mon projet</a>
+</div>
+
+</section>
+
+</body>
+</html>

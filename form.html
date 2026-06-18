@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Queno - Demande de Devis & Rendez-vous</title>
+
+<link href="https://fonts.cdnfonts.com/css/hk-grotesk" rel="stylesheet">
+<!-- Import des icônes -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'HK Grotesk',sans-serif;
+}
+
+:root{
+--blue:#a1ddfb;
+}
+
+html{
+scroll-behavior:smooth;
+}
+
+body{
+background:url('quenofond.png') center/cover fixed;
+color:white;
+overflow-x:hidden;
+min-height: 100vh;
+display: flex;
+flex-direction: column;
+justify-content: center;
+}
+
+/* NAVBAR ULTRA FINE */
+nav{
+position:fixed;
+top:18px;
+left:50%;
+transform:translateX(-50%);
+width:92%;
+max-width:1100px;
+
+display:flex;
+justify-content:space-between;
+align-items:center;
+
+padding:12px 25px;
+
+background:rgba(255, 255, 255, 0);
+backdrop-filter:blur(18px);
+
+border:1px solid rgba(161, 221, 251, 0.132);
+border-radius:18px;
+
+box-shadow:0 10px 30px rgba(0,0,0,0.15);
+z-index:999;
+}
+
+.logo{
+display:flex;
+align-items:center;
+gap:10px;
+font-weight:700;
+font-size:22px;
+letter-spacing:1px;
+}
+
+.logo img{
+height:38px;
+}
+
+.logo span{
+color:var(--blue);
+}
+
+.menu a{
+text-decoration:none;
+color:white;
+font-size:13px;
+letter-spacing:2px;
+text-transform:uppercase;
+position:relative;
+opacity:.9;
+transition:.3s;
+}
+
+.menu a:hover{
+color:var(--blue);
+}
+
+/* SECTION FORMULAIRE COMPLÈTE */
+.form-section {
+padding: 140px 8% 60px 8%;
+width: 100%;
+max-width: 850px;
+margin: 0 auto;
+}
+
+.title{
+font-size:48px;
+text-align:center;
+margin-bottom:15px;
+}
+
+.title span{
+color:var(--blue);
+}
+
+.subtitle {
+text-align: center;
+opacity: 0.7;
+font-size: 18px;
+margin-bottom: 40px;
+}
+
+/* BLOC DU FORMULAIRE EN TRANSPARENCE ET CONTOUR BLANC STATIQUE */
+.form-box {
+background:rgba(255, 255, 255, 0);
+border:1px solid rgb(255, 255, 255);
+border-radius:24px;
+padding:40px;
+backdrop-filter:blur(20px);
+box-shadow: 0 15px 35px rgba(255, 255, 255, 0);
+}
+
+.form-grid {
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 25px;
+margin-bottom: 25px;
+}
+
+.full-width {
+grid-column: span 2;
+}
+
+.form-group {
+display: flex;
+flex-direction: column;
+gap: 8px;
+}
+
+.form-group label {
+font-size: 14px;
+letter-spacing: 1px;
+text-transform: uppercase;
+color: var(--blue);
+font-weight: 600;
+}
+
+/* INPUTS ET SELECTS DESIGN FUTURISTE */
+.form-group input, 
+.form-group select, 
+.form-group textarea {
+width: 100%;
+padding: 14px 18px;
+background: rgba(255, 255, 255, 0);
+border: 1px solid rgb(255, 255, 255);
+border-radius: 12px;
+color: white;
+font-size: 16px;
+outline: none;
+transition: border-color 0.3s ease, background-color 0.3s ease;
+}
+
+.form-group input:focus, 
+.form-group select:focus, 
+.form-group textarea:focus {
+border-color: var(--blue);
+background: rgb(161, 221, 251);
+}
+
+/* PERSONNALISATION DU SELECT AVEC FOND FONCÉ POUR LE CHOIX */
+.form-group select option {
+background: #111;
+color: white;
+}
+
+/* DESIGN DES CASES A COCHER DE DEMANDE */
+.request-type {
+display: flex;
+flex-direction: column;
+gap: 12px;
+margin: 15px 0 30px 0;
+background: rgba(255, 255, 255, 0.02);
+padding: 20px;
+border-radius: 14px;
+border: 1px solid rgb(255, 255, 255);
+}
+
+.request-type-title {
+font-size: 14px;
+letter-spacing: 1px;
+text-transform: uppercase;
+color: var(--blue);
+font-weight: 600;
+margin-bottom: 5px;
+}
+
+.checkbox-label {
+display: flex;
+align-items: center;
+gap: 12px;
+font-size: 16px;
+cursor: pointer;
+opacity: 0.9;
+transition: 0.2s;
+}
+
+.checkbox-label:hover {
+opacity: 1;
+color: var(--blue);
+}
+
+.checkbox-label input {
+width: 18px;
+height: 18px;
+accent-color: var(--blue);
+cursor: pointer;
+}
+
+/* BOUTON ULTRA FLUIDE DE SOUMISSION */
+.submit-btn {
+display: block;
+width: 100%;
+padding: 16px;
+border-radius: 12px;
+font-weight: 700;
+border: 1px solid var(--blue);
+background: transparent;
+color: var(--blue);
+font-size: 15px;
+letter-spacing: 1px;
+text-transform: uppercase;
+cursor: pointer;
+transition: transform 0.3s cubic-bezier(0.25, 1, 0.5, 1), 
+            background-color 0.3s ease, 
+            color 0.3s ease, 
+            box-shadow 0.3s ease;
+}
+
+.submit-btn:hover {
+background: var(--blue);
+color: black;
+transform: translateY(-3px);
+box-shadow: 0 5px 25px rgb(255, 255, 255);
+}
+
+.submit-btn:active {
+transform: translateY(-1px);
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+.form-grid {
+grid-template-columns: 1fr;
+}
+.full-width {
+grid-column: span 1;
+}
+.form-box {
+padding: 25px 20px;
+}
+.title {
+font-size: 36px;
+}
+}
+
+</style>
+</head>
+
+<body>
+
+<nav>
+<div class="logo">
+<img src="4.png" alt="Queno logo">
+</div>
+<div class="menu">
+<a href="index.html"><i class="fa-solid fa-arrow-left"></i> Retour</a>
+</div>
+</nav>
+
+<section class="form-section">
+
+<h1 class="title">Lancer votre <span>Projet</span></h1>
+<p class="subtitle">Remplissez les détails ci-dessous pour obtenir un devis sur-mesure ou bloquer un créneau d'appel.</p>
+
+<div class="form-box">
+<form action="#" method="POST"> <!-- Remplace # par ton script d'envoi d'e-mail plus tard -->
+    
+    <div class="form-grid">
+        
+        <!-- Prénom -->
+        <div class="form-group">
+            <label for="firstname">Prénom</label>
+            <input type="text" id="firstname" name="firstname" placeholder="Ex: Jean" required>
+        </div>
+
+        <!-- Nom -->
+        <div class="form-group">
+            <label for="lastname">Nom</label>
+            <input type="text" id="lastname" name="lastname" placeholder="Ex: Dupont" required>
+        </div>
+
+        <!-- Structure / Entreprise -->
+        <div class="form-group">
+            <label for="company-type">Votre Structure</label>
+            <select id="company-type" name="company-type" required>
+                <option value="" disabled selected>Sélectionnez une option</option>
+                <option value="commercant">Commerçant / Artisan</option>
+                <option value="entreprise">Entreprise / PME / Startup</option>
+                <option value="independant">Indépendant / Freelance</option>
+                <option value="association">Association / Autre</option>
+            </select>
+        </div>
+
+        <!-- Nom de l'entreprise -->
+        <div class="form-group">
+            <label for="company-name">Nom de l'entreprise</label>
+            <input type="text" id="company-name" name="company-name" placeholder="Ex: Queno SAS" required>
+        </div>
+
+        <!-- Fonction occupée -->
+        <div class="form-group">
+            <label for="job-title">Votre fonction</label>
+            <input type="text" id="job-title" name="job-title" placeholder="Ex: Directeur, Fondateur..." required>
+        </div>
+
+        <!-- Numéro de téléphone -->
+        <div class="form-group">
+            <label for="phone">Numéro de téléphone</label>
+            <input type="tel" id="phone" name="phone" placeholder="Ex: +33 6 00 00 00 00" required>
+        </div>
+
+        <!-- Adresse mail -->
+        <div class="form-group full-width">
+            <label for="email">Adresse Email</label>
+            <input type="email" id="email" name="email" placeholder="Ex: contact@votreentreprise.fr" required>
+        </div>
+
+        <!-- Message / Détails du projet -->
+        <div class="form-group full-width">
+            <label for="message">Description de votre besoin (Optionnel)</label>
+            <textarea id="message" name="message" rows="4" placeholder="Décrivez brièvement votre projet ou vos objectifs..."></textarea>
+        </div>
+
+    </div>
+
+    <!-- Type de demande (Devis et/ou Appel Organisé) -->
+    <div class="request-type">
+        <div class="request-type-title">Quel est votre objectif principal ?</div>
+        
+        <label class="checkbox-label">
+            <input type="checkbox" name="request_devis" value="yes">
+            <span>Demander un devis détaillé</span>
+        </label>
+        
+        <label class="checkbox-label">
+            <input type="checkbox" name="request_call" value="yes">
+            <span>Prendre un rendez-vous (par appel téléphonique organisé)</span>
+        </label>
+    </div>
+
+    <!-- Bouton d'envoi -->
+    <button type="submit" class="submit-btn">Envoyer ma demande</button>
+
+</form>
+</div>
+
+</section>
+
+</body>
+</html>
